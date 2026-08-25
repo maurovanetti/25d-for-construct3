@@ -1,7 +1,5 @@
-"use strict";
+const C3 = globalThis.C3;
 
+C3.Behaviors.maurovanetti_TwoDotFiveD.Exps =
 {
-	self.C3.Behaviors.maurovanetti_TwoDotFiveD.Exps =
-	{
-	};
-}
+};
