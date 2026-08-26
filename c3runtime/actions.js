@@ -1,11 +1,9 @@
-"use strict";
+const C3 = globalThis.C3;
 
+C3.Behaviors.maurovanetti_TwoDotFiveD.Acts =
 {
-	self.C3.Behaviors.maurovanetti_TwoDotFiveD.Acts =
+	SetLocked(enabled)
 	{
-		SetLocked(enabled)
-		{
-			this.SetLocked(enabled == 0);
-		}
-	};
-}
+		this.setLocked(enabled === 0);
+	}
+};

@@ -1,100 +1,82 @@
-"use strict";
+const C3 = globalThis.C3;
 
+C3.Behaviors.maurovanetti_TwoDotFiveD.Instance = class MyBehaviorInstance extends globalThis.ISDKBehaviorInstanceBase
 {
-	const C3 = self.C3;
-
-	C3.Behaviors.maurovanetti_TwoDotFiveD.Instance = class MyBehaviorInstance extends C3.SDKBehaviorInstanceBase
+	constructor()
 	{
-		constructor(behInst, properties)
+		super();
+		
+		this._locked = false;
+		this._referenceImagePoint = "0";
+		this._deltaZ = 50;
+		
+		const properties = this._getInitProperties();
+		if (properties)
 		{
-			super(behInst);
+			this._locked = properties[0];
+			this._referenceImagePoint = properties[1];
+			this._deltaZ = properties[2];
+		}
+
+		this._setTicking(true);
+	}
+
+	_release()
+	{
+		super._release();
+	}
+
+	setLocked(b)
+	{
+		this._locked = !!b;
+		
+		if (!this._locked)
+		{
+			this._setTicking(true);
 			
-			this._locked = false;
-			this._referenceImagePoint = "0";
-			this._deltaZ = 50;
-			
-			if (properties)
-			{
-				this._locked = properties[0];
-				this._referenceImagePoint = properties[1];				
-				this._deltaZ = properties[2];
-			}						
-			// Opt-in to getting calls to Tick()
-			this._StartTicking();
+			// Force redraw in case the object changes its Z elevation
+			if (this.runtime.updateRender)
+				this.runtime.updateRender();
+			else if (this.runtime.UpdateRender)
+				this.runtime.UpdateRender();
 		}
+	}
 
-		Release()
-		{
-			super.Release();
-		}
+	_isLocked()
+	{
+		return this._locked;
+	}
+
+	// Aliases for SDK v1 script interface compatibility
+	SetLocked(b) { this.setLocked(b); }
+	IsLocked() { return this._isLocked(); }
+
+	_saveToJson()
+	{
+		return {};
+	}
+
+	_loadFromJson(o)
+	{
+	}
+
+	_tick()
+	{
+		const wi = this._inst.GetWorldInfo();
+		const sdkInst = this._inst._sdkInst || this._inst;
+		const imagePoint = sdkInst.GetImagePoint
+			? sdkInst.GetImagePoint(this._referenceImagePoint)
+			: [0, wi.GetY()];
+		const imagePointY = imagePoint[1];
+		const midScreenY = imagePointY - wi.GetLayout().GetScrollY();
+		const k = midScreenY / (wi.GetLayer().GetViewport().height() / 2); // -1 = top, 0 = middle, +1 = bottom
+		wi.SetZElevation(k * this._deltaZ);
 		
-		SetLocked(b)
+		if (this._isLocked())
 		{
-			this._locked = b;
-			if (!b) {
-				this._StartTicking();
-				// Forces a redraw in case the object changes its Z elevation
-				this.GetRuntime().UpdateRender(); 
-			}
+			// No need to update the 2.5D perspective if the object is locked.
+			// NB: Usually this means that its screen Y is fixed, not just its world position!
+			this._setTicking(false);
 		}
-
-		_IsLocked()
-		{
-			return this._locked;
-		}
-		
-		SaveToJson()
-		{
-			return {
-				// data to store for savegames
-			};
-		}
-
-		LoadFromJson(o)
-		{
-			// load state for savegames
-		}
-		
-		Tick()
-		{
-			const wi = this._inst.GetWorldInfo();
-			const imagePointY = this._inst._sdkInst.GetImagePoint(this._referenceImagePoint)[1];			
-			const midScreenY = imagePointY - wi.GetLayout().GetScrollY();
-			const k = midScreenY / (wi.GetLayer().GetViewport().height() / 2); // -1 = top, 0 = middle, +1 = bottom
-			wi.SetZElevation(k * this._deltaZ);
-			if (this._IsLocked()) {
-				// No need to update the 2.5D perspective if the object is locked.
-				// NB: Usually this means that its screen Y is fixed, not just its world position!
-				this._StopTicking();
-			}
-		}
-
-		GetScriptInterfaceClass()
-		{
-			return self.IMyBehaviorInstance;
-		}
-	};
-	
-	// Script interface for behavior instance
-	const map = new WeakMap();
-	
-	self.IMyBehaviorInstance = class IMyBehaviorInstance extends self.IBehaviorInstance {
-		constructor()
-		{
-			super();
-			
-			// Map by SDK instance
-			map.set(this, self.IBehaviorInstance._GetInitInst().GetSdkInstance());
-		}
-		
-		SetLocked(b)
-		{
-			map.get(this).SetLocked(b);
-		}
-
-		IsLocked()
-		{
-			return map.get(this)._IsLocked();
-		}
-	};
-}
+	}
+};

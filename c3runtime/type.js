@@ -1,22 +1,13 @@
-"use strict";
+const C3 = globalThis.C3;
 
+C3.Behaviors.maurovanetti_TwoDotFiveD.Type = class MyBehaviorType extends globalThis.ISDKBehaviorTypeBase
 {
-	const C3 = self.C3;
-
-	C3.Behaviors.maurovanetti_TwoDotFiveD.Type = class MyBehaviorType extends C3.SDKBehaviorTypeBase
+	constructor()
 	{
-		constructor(behaviorType)
-		{
-			super(behaviorType);
-		}
-		
-		Release()
-		{
-			super.Release();
-		}
-		
-		OnCreate()
-		{	
-		}
-	};
-}
+		super();
+	}
+	
+	_onCreate()
+	{
+	}
+};
