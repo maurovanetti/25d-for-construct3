@@ -1,4 +1,4 @@
-const SDK = globalThis.SDK;
+var SDK = globalThis.SDK;
 
 ////////////////////////////////////////////
 // The behavior ID is how Construct identifies different kinds of behaviors.
