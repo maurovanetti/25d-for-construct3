@@ -1,7 +1,7 @@
 "use strict";
 
 {
-	const SDK = self.SDK;
+	const SDK = globalThis.SDK;
 
 	const BEHAVIOR_CLASS = SDK.Behaviors.maurovanetti_TwoDotFiveD;
 	

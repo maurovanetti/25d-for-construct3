@@ -1,7 +1,7 @@
 "use strict";
 
 {
-	const SDK = self.SDK;
+	const SDK = globalThis.SDK;
 
 	////////////////////////////////////////////
 	// The behavior ID is how Construct identifies different kinds of behaviors.
@@ -14,7 +14,6 @@
 	const BEHAVIOR_ID = "maurovanetti_TwoDotFiveD";
 	////////////////////////////////////////////
 	
-	const BEHAVIOR_VERSION = "1.0.0.0";
 	const BEHAVIOR_CATEGORY = "general";
 	
 	const BEHAVIOR_CLASS = SDK.Behaviors.maurovanetti_TwoDotFiveD = class MyCustomBehavior extends SDK.IBehaviorBase
@@ -27,7 +26,6 @@
 			
 			this._info.SetName(self.lang(".name"));
 			this._info.SetDescription(self.lang(".description"));
-			this._info.SetVersion(BEHAVIOR_VERSION);
 			this._info.SetCategory(BEHAVIOR_CATEGORY);
 			this._info.SetAuthor("Mauro Vanetti");
 			this._info.SetHelpUrl(self.lang(".help-url"));
@@ -38,7 +36,8 @@
 			this._info.SetProperties([
 				new SDK.PluginProperty("check", "locked", false),
 				new SDK.PluginProperty("text", "image-point", "0"),
-				new SDK.PluginProperty("float", "delta-z", 50.0)
+				new SDK.PluginProperty("float", "delta-z", 50.0),
+				new SDK.PluginProperty("combo", "delta-z-unit", { "items": ["pc", "px"], "initialValue": "pc" }),
 			]);
 			
 			SDK.Lang.PopContext();	// .properties

@@ -1,9 +1,10 @@
 ﻿{
 	"is-c3-addon": true,
+	"sdk-version": 2,
 	"type": "behavior",
 	"name": "2•5D",
 	"id": "maurovanetti_TwoDotFiveD",
-	"version": "1.0.0.0",
+	"version": "2.0.0.0",
 	"author": "Mauro Vanetti",
 	"website": "https://maurovanetti.itch.io",
 	"documentation": "https://maurovanetti.itch.io/25d4c3",

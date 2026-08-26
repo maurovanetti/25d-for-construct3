@@ -1,13 +1,13 @@
 "use strict";
 
 {
-	const C3 = self.C3;
+	const C3 = globalThis.C3;
 
-	C3.Behaviors.maurovanetti_TwoDotFiveD = class MyBehavior extends C3.SDKBehaviorBase
+	C3.Behaviors.maurovanetti_TwoDotFiveD = class MyBehavior extends globalThis.ISDKBehaviorBase
 	{
-		constructor(opts)
+		constructor()
 		{
-			super(opts);
+			super();
 		}
 		
 		Release()

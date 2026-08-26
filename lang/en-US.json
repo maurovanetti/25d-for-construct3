@@ -5,7 +5,7 @@
 		"behaviors": {
 			"maurovanetti_twodotfived": {
 				"name": "2•5D",
-				"description": "2.5D perspective, setting the Z elevation based on the object's vertical position on screen.",
+				"description": "2.5D perspective, setting the Z based on the object's vertical position on screen.",
 				"help-url": "https://maurovanetti.itch.io/25d4c3",
 				"properties": {
 					"locked": {
@@ -15,10 +15,18 @@
 					"image-point": {
 						"name": "Image point",
 						"desc": "ID or name of the image point to use as a reference for the 2.5D perspective."
-					},					
+					},
 					"delta-z": {
 						"name": "Max Z variation",
-						"desc": "Object at the screen's bottom will get this Z elevation, objects in the middle will get 0, and objects at the top will get this value but negative."
+						"desc": "Object at the viewport's bottom will get this Z elevation, objects in the middle will get 0, and objects at the top will get this value but negative. This configuration is relative to the initial viewport height."
+					},
+					"delta-z-unit": {
+						"name": "Max Z variation unit",
+						"desc": "Unit of measure for the max Z variation. Max Y variation means half the viewport height.",
+						"items": {
+							"pc": "% of max Y variation",
+							"px": "Pixels"
+						}
 					}
 				},
 				"aceCategories": {
