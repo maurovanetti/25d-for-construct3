@@ -1,5 +1,3 @@
-"use strict";
-
 {
 	const C3 = globalThis.C3;
 

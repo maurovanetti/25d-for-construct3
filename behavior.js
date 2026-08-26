@@ -1,5 +1,3 @@
-"use strict";
-
 {
 	const SDK = globalThis.SDK;
 
@@ -30,6 +28,7 @@
 			this._info.SetAuthor("Mauro Vanetti");
 			this._info.SetHelpUrl(self.lang(".help-url"));
 			this._info.SetIsOnlyOneAllowed(true);
+			this._info.SetRuntimeModuleMainScript("c3runtime/main.js")
 			
 			SDK.Lang.PushContext(".properties");
 			

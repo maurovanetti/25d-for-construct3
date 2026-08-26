@@ -1,5 +1,3 @@
-"use strict";
-
 {
 	const C3 = globalThis.C3;
 
@@ -23,7 +21,7 @@
 				this._deltaZUnit = properties[3];
 			}
 
-			// Opt-in to getting calls to Tick()
+			// Opt-in to getting calls to _tick()
 			this._setTicking(true);
 		}
 
@@ -37,8 +35,6 @@
 			this._locked = b;
 			if (!b) {
 				this._setTicking(true);
-				// Forces a redraw in case the object changes its Z elevation
-				this.runtime.UpdateRender(); 
 			}
 		}
 
