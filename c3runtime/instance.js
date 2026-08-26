@@ -47,6 +47,10 @@ C3.Behaviors.maurovanetti_TwoDotFiveD.Instance = class MyBehaviorInstance extend
 		return this._locked;
 	}
 
+	// Aliases for SDK v1 script interface compatibility
+	SetLocked(b) { this.setLocked(b); }
+	IsLocked() { return this._isLocked(); }
+
 	_saveToJson()
 	{
 		return {};
